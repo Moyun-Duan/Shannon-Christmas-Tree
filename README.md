@@ -1,5 +1,7 @@
 # 香农之树 · Shannon Tree
 
+**[在线体验香农之树](https://moyun-duan.github.io/Shannon-Christmas-Tree/)** · 用手机或电脑浏览器打开即可，无需下载或登录。
+
 [下载完整项目 ZIP](https://github.com/Moyun-Duan/Shannon-Christmas-Tree/archive/refs/heads/main.zip) 后解压，双击文件夹里的 `index.html` 即可体验。也可以[单独打开 HTML 文件页](https://github.com/Moyun-Duan/Shannon-Christmas-Tree/blob/main/index.html)，点击右上角的下载图标，保存后双击打开。
 
 推荐在开启硬件加速、支持 WebGL 2 的 Edge 或 Chrome 中打开。只复制这一个文件也能使用，浏览器不需要加载 CDN、图片、音频或外部字体。首次进入会在本机生成几何和纹理。
