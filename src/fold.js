@@ -29,7 +29,7 @@ export function makeFold(data, U) {
    p.y+=3.2;
    p=mix(position,p,smoothstep(.07,.94,f));
    vec4 mv=modelViewMatrix*vec4(p,1.);
-   vColor=mix(vec3(.015,.44,.9),vec3(1.,.43,.11),smoothstep(-.7,.7,sin(3.*v+u+phase*11.)))*f*f*(.15+pow(angles.z,5.));
+   vColor=mix(vec3(.55,.65,.73),vec3(1.,.009,.002),smoothstep(-.7,.7,sin(3.*v+u+phase*11.)))*f*f*(.15+pow(angles.z,5.));
    gl_Position=projectionMatrix*mv;gl_PointSize=max(1.,px*(.012+.038*angles.z*angles.z)/-mv.z);
  }`,
     `varying vec3 vColor;
@@ -55,6 +55,6 @@ vec3 optics(vec2 q,float strength){
  }
  vec2 a=q-vec2(x*.43,.03);
  float line=exp(-abs(a.y)*265.-abs(a.x)*3.6);
- return strength*(vec3(.08,.4,.72)*s*1.7+vec3(1.,.57,.22)*(line+exp(-length(a)*12.)*.96));
+ return strength*(vec3(.25,.28,.31)*s*1.3+vec3(1.,.027,.009)*(line+exp(-length(a)*12.)*.96));
 }
 `

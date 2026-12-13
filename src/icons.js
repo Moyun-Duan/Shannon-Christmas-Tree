@@ -1,44 +1,79 @@
-const loops = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('')
-const art = [
-  loops(3, (i) => `<ellipse cx="32" cy="22" rx="22" ry="8" transform="rotate(${30 + i * 60} 32 22)"/>`) +
-    '<circle cx="32" cy="22" r="2.2" fill="currentColor"/>',
-  loops(
-    15,
-    (i) =>
-      `<path opacity=".74" stroke-width=".5" d="M32 ${16 + i * 0.85} C${-12 + i * 0.5} ${-17 + i * 2.5} ${-1 - i * 0.5} ${61 - i * 1.2} 32 ${28 - i * 0.85} C${76 - i * 0.5} ${61 - i * 2.5} ${65 + i * 0.5} ${-17 + i * 1.2} 32 ${16 + i * 0.85}Z"/>`,
-  ),
-  '<rect x="8" y="6" width="48" height="32" rx="3"/><path d="m16 15 9 7-9 7m15 0h11"/>',
-  '<rect x="17" y="7" width="30" height="30" rx="4"/><path d="M25 20v-5h5m4 0h5v5m0 4v5h-5m-4 0h-5v-5"/>' +
-    loops(4, (i) => `<path d="M${23 + i * 6} 2v5m0 30v5M12 ${13 + i * 6}h5m30 0h5"/>`),
-  '<path d="M32 1 20 15h7L16 26h8L13 37h17v6h4v-6h17L40 26h8L37 15h7Z"/>',
-]
-const icons = {
-  mute: '<path d="M3 9v6h4l5 5V4L7 9H3Zm13 0 6 6m0-6-6 6"/>',
-  sound: '<path d="M3 9v6h4l5 5V4L7 9H3Zm13-1q4 4 0 8m3-11q7 7 0 14"/>',
-  controls: loops(
-    3,
-    (i) =>
-      `<path d="M2 ${5 + i * 7}h${i === 1 ? 4 : 10}m5 0H22"/><circle cx="${i === 1 ? 8.5 : 14.5}" cy="${5 + i * 7}" r="2.45"/>`,
-  ),
-  full: '<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>',
-  exit: '<path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/>',
-  shot: '<path d="M3 6h4l2-3h6l2 3h4q2 0 2 2v11q0 2-2 2H3q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="5"/>',
+// The two-line masthead is drawn on a shared 180-unit cap grid.
+// The diagonal knockout is continuous across disconnected characters.
+const glyph = {
+  S: 'M18 0H52Q70 0 70 18V62H40V24Q40 19 35 19T30 24V64L64 96Q70 102 70 111V162Q70 180 52 180H18Q0 180 0 162V118H30V156Q30 161 35 161T40 156V116L6 84Q0 78 0 69V18Q0 0 18 0Z',
+  I: 'M0 0H30V180H0Z',
+  G: 'M18 0H52Q70 0 70 18V62H40V24Q40 19 35 19T30 24V156Q30 161 35 161T40 156V101H35V74H70V162Q70 180 52 180H18Q0 180 0 162V18Q0 0 18 0Z',
+  N: 'M0 0H29L45 86L43 0H70V180H42L25 88L27 180H0Z',
+  A: 'M0 180L16 0H52L71 180H42L40 142H29L27 180ZM30 117H39L34 50Z',
+  L: 'M0 0H30V153H56V180H0Z',
+  O: 'M18 0H54Q72 0 72 18V162Q72 180 54 180H18Q0 180 0 162V18Q0 0 18 0ZM31 24V156Q31 161 36 161T41 156V24Q41 19 36 19T31 24Z',
+  E: 'M0 15H58V39H29V70H55V97H29V153H58V180H0ZM8 -6H25V8H8ZM32 -6H49V8H32Z',
 }
-export const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg>`
-export const labels = ['电子流', '金属流形', 'ASCII', '硅晶电路', '冬夜松林']
-export function menu(onSelect) {
-  const nav = document.querySelector('nav')
-  const buttons = labels.map((s, i) => {
-    const button = document.createElement('button')
-    button.innerHTML = `<svg viewBox="0 0 64 44" aria-hidden="true">${art[i]}</svg>${s}`
-    button.title =
-      ['高能电子流', '金属流形 · 电科', '字符编码 · 信工', '硅晶电路 · 微电子', '冬夜松林'][i] +
-      '  [' +
-      (i + 1) +
-      ']'
-    button.onclick = () => onSelect(i)
-    nav.append(button)
-    return button
+export function masthead() {
+  const letters = [
+    ['S', 0],
+    ['I', 78],
+    ['G', 117],
+    ['N', 195],
+    ['A', 268],
+    ['L', 345],
+    ['N', 0, 194],
+    ['O', 78, 194],
+    ['E', 159, 194],
+    ['L', 226, 194],
+  ]
+  const shape = letters
+    .map(
+      ([c, x, y = 0], i) =>
+        `<g transform="translate(${x} ${y})"><path class="letter" style="--i:${i}" d="${glyph[c]}" fill-rule="evenodd"/></g>`,
+    )
+    .join('')
+  return `<svg viewBox="0 0 428 374" aria-hidden="true">
+ <defs><mask id="cut"><path fill="white" d="M0 0H428V375H0Z"/><path stroke="black" stroke-width="5" d="M-5 330L80 256M260 136L390 23"/></mask></defs>
+ <g fill="currentColor" mask="url(#cut)">${shape}</g>
+ <g transform="translate(349 279)"><path class="burst" fill="#ff2415" d="M0 -89L12 -29L57 -58L30 -12L79 0L30 12L57 58L12 29L0 89L-12 29L-57 58L-30 12L-79 0L-30 -12L-57 -58L-12 -29Z"/></g></svg>`
+}
+const art = {
+  shot: '<path d="M1 6H6L9 3H15L18 6H23V21H1Z"/><circle cx="12" cy="13" r="5"/>',
+  controls:
+    '<path d="M1 5H13M17 5H23M1 12H6M10 12H23M1 19H13M17 19H23"/><circle cx="15" cy="5" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="15" cy="19" r="2"/>',
+  full: '<path d="M1 8V1H8M16 1H23V8M23 16V23H16M8 23H1V16"/>',
+  exit: '<path d="M8 1V8H1M23 8H16V1M16 23V16H23M1 16H8V23"/>',
+}
+export const icon = (key) => `<svg viewBox="0 0 24 24" aria-hidden="true">${art[key]}</svg>`
+export const chapters = [
+  ['起振', 'PULSE', '一束微光，穿过寂静的雪夜。', '牵引电子'],
+  ['编码', 'CODE', '你的话，藏进一连串明灭。', '解开字符'],
+  ['光刻', 'SILICON', '光把字句，刻进一片硅。', '分离晶圆'],
+  ['共振', 'RESONANCE', '两座山之间，响起同一个频率。', '显现波面'],
+  ['回响', 'ECHO', '山的另一边，有人点亮了树。', '唤醒灯火'],
+]
+export const labels = chapters.map((x) => x[0])
+export const num = (i) => String(i).padStart(2, '0')
+export function menu(go) {
+  const nav = document.querySelector('nav'),
+    scale = document.querySelector('#scale')
+  const buttons = chapters.map(([cn, en], i) => {
+    const el = document.createElement('button')
+    el.innerHTML = `<b>${num(i + 1)}</b><strong>${cn}</strong><small>${en}</small>`
+    el.onclick = () => go(i)
+    el.title = `${cn} · 按住${chapters[i][3]}  [${i + 1}]`
+    nav.append(el)
+    const tick = document.createElement('button')
+    tick.setAttribute('aria-label', cn)
+    tick.onclick = el.onclick
+    scale.append(tick)
+    return el
   })
-  return (active) => buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === active))
+  return (i) => {
+    document.querySelector('#line').textContent = chapters[i][2]
+    document.querySelector('#touchHint').textContent = '长按' + chapters[i][3] + '　/　拖动旋转'
+    document.querySelector('#count').textContent = num(i + 1) + ' / 05'
+    buttons.forEach((b, j) => {
+      b.setAttribute('aria-pressed', i === j)
+      scale.children[j].setAttribute('aria-pressed', i === j)
+    })
+    document.body.dataset.mode = i
+  }
 }

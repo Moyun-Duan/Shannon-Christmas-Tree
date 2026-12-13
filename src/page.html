@@ -3,56 +3,66 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <meta name="theme-color" content="#020811" />
+    <meta name="theme-color" content="#090909" />
+    <title>SIGNAL NOËL — 香农之树</title>
     <link
       rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2048%2056%22%20fill=%22none%22%20stroke=%22%23ffda94%22%20stroke-width=%223%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M24%202%2010%2018h7L6%2030h8L2%2043h20v10h4V43h20L34%2030h8L31%2018h7Z%22%20/%3E%3Cpath%20d=%22M24%2043V22m0%2016-8-8m8%204%206-6%22%20/%3E%3Ccircle%20cx=%2224%22%20cy=%2220%22%20r=%222%22%20/%3E%3Ccircle%20cx=%2215%22%20cy=%2229%22%20r=%222%22%20/%3E%3Ccircle%20cx=%2231%22%20cy=%2227%22%20r=%222%22%20/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23ff2617' d='M50 0L58 31L86 14L69 42L100 50L69 58L86 86L58 69L50 100L42 69L14 86L31 58L0 50L31 42L14 14L42 31Z'/%3E%3C/svg%3E"
     />
-    <title>香农之树 · Shannon Tree</title>
     <style>
       /*STYLE*/
     </style>
   </head>
   <body>
-    <canvas id="view" aria-label="香农之树，拖动旋转，滚轮缩放，轻点激发信号"></canvas>
+    <canvas id="view" aria-label="可交互圣诞树。拖动旋转，滚轮缩放，按住探索，双击复位"></canvas>
     <header>
-      <div class="brand">
-        <svg viewBox="0 0 48 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
-          <path d="M24 2 10 18h7L6 30h8L2 43h20v10h4V43h20L34 30h8L31 18h7Z" />
-          <path d="M24 43V22m0 16-8-8m8 4 6-6" />
-          <circle cx="24" cy="20" r="2" />
-          <circle cx="15" cy="29" r="2" />
-          <circle cx="31" cy="27" r="2" />
-        </svg>
-        <b>香农班</b><span>信息与电子工程学院</span>
+      <div class="brand" title="信息与电子工程学院 · 香农班">
+        <svg viewBox="0 0 66 46" aria-hidden="true">
+          <path
+            d="M0 46L7 29H14L7 46ZM11 46L21 22H28L18 46ZM22 46L35 15H42L29 46ZM33 46L49 8H56L40 46ZM44 46L63 1H70L51 46Z"
+          /></svg
+        ><strong>SHANNON</strong><em>/</em>香农班
       </div>
       <div id="tools"></div>
     </header>
-    <section id="intro">
-      <h1>香农之树</h1>
-      <div id="english">SHANNON TREE</div>
-      <div id="line">
-        <svg viewBox="0 0 32 32">
-          <path d="M0 16Q15 15 16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16" fill="currentColor" />
-        </svg>
+    <main>
+      <section id="cover">
+        <h1><span class="sr">SIGNAL NOËL</span></h1>
+        <h2>香农之树</h2>
+        <div id="touchHint"></div>
+        <p id="line">一束微光，穿过寂静的雪夜。</p>
+        <div class="actions">
+          <button class="primary" id="play"><i></i>播放五幕</button
+          ><button id="compose">
+            写下祝福<svg viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg>
+          </button>
+        </div>
+      </section>
+      <section id="captions" hidden>
+        <div id="chapter"></div>
+        <p></p>
+        <div class="actions">
+          <button id="pause"></button><button id="leave">退出放映</button><span id="clock"></span>
+        </div>
+      </section>
+      <aside id="ruler" aria-label="章节刻度">
+        <div id="count">01 / 05</div>
+        <div id="scale"></div>
+      </aside>
+      <div id="lens" hidden>
+        <i></i>
+        <div></div>
+        <span></span>
       </div>
-      <div id="motto">愿每一个信号，都有回响。</div>
-    </section>
-    <nav aria-label="选择圣诞树形态"></nav>
-    <div id="help">
-      <svg viewBox="0 0 24 32">
-        <rect x="2" y="1" width="20" height="30" rx="10" />
-        <path d="M12 1v10" />
-        <rect x="11" y="7" width="2" height="5" rx="1" /></svg
-      ><span>拖动旋转 · 滚轮缩放</span>
-    </div>
-    <aside id="panel" aria-label="显示设置" hidden>
-      <div class="top"><strong>显示设置</strong><button id="close" aria-label="关闭">×</button></div>
+      <nav aria-label="五幕时间线"></nav>
+    </main>
+    <dialog id="panel">
+      <form method="dialog"><button aria-label="关闭">×</button></form>
+      <h3>放映设置</h3>
       <label>自动旋转<input id="spin" type="checkbox" /></label>
-      <label>五幕巡演<input id="tour" type="checkbox" /></label>
-      <label>光晕强度<input id="strength" type="range" min="0" max="2.4" step=".05" /></label>
       <label>流动速度<input id="pace" type="range" min=".25" max="2" step=".05" /></label>
+      <label>辉光强度<input id="strength" type="range" min="0" max="2.4" step=".05" /></label>
+      <label>声音音量<input id="volume" type="range" min="0" max="1" step=".01" /></label>
       <label
         >渲染画质<select id="quality">
           <option value="0">自适应</option>
@@ -62,15 +72,31 @@
         </select></label
       >
       <div id="performance"></div>
+      <div class="actions"><button id="reset">复位视角</button><button id="hide">纯净画面</button></div>
+      <p>拖动旋转，滚轮或双指缩放。轻点激发脉冲，按住探索当前形态。双击复位。</p>
+      <p>1–5 选幕　空格播放或暂停　H 隐藏界面</p>
+      <small>信息与电子工程学院　/　香农班</small>
+    </dialog>
+    <dialog id="write">
+      <form method="dialog"><button aria-label="关闭">×</button></form>
+      <h3>写下祝福</h3>
       <form id="sender">
-        <label for="greeting">发送祝福 · UTF-8 光信号</label>
-        <div class="row">
-          <input id="greeting" maxlength="32" value="香农班，圣诞快乐！" required /><button>点亮</button>
+        <textarea
+          id="greeting"
+          aria-label="祝福内容"
+          maxlength="32"
+          rows="2"
+          required
+          placeholder="写给一起走过这个冬天的人"
+        ></textarea>
+        <div id="binary"></div>
+        <p>这句话会化作一道信号，穿过五幕雪夜。文字仅在本机演绎。</p>
+        <div class="actions">
+          <button class="primary"><i></i>随五幕播放</button
+          ><button type="button" id="direct">立即点亮</button>
         </div>
       </form>
-      <div class="row"><button id="reset">视角复位</button><button id="hide">纯净画面</button></div>
-      <p>轻点树冠发出信号，双击复位。<br />按 1–5 切换形态，H 隐藏界面。</p>
-    </aside>
+    </dialog>
     <div id="receiver" hidden>
       <small></small>
       <div></div>

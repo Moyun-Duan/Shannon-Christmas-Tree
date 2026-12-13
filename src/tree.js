@@ -128,7 +128,7 @@ export function electrons(data, U) {
       float front=smoothstep(-1.2,.75,mv.z+23.);
       float charge=pow(max(0.,cos(u*13.-time*3.+aFlow.z)),16.);
       float depth=(.12+front)*smoothstep(.24,1.03,u);
-      vec3 color=vec3(.004,.91,1.12)+vec3(.16,.39,.42)*charge;
+      vec3 color=vec3(.68,.76,.87)+vec3(.98)*charge;
       vColor=color*aFlow.y*aFlow.w*depth*(.26+charge*1.14)*min(2.,px/2100.);
       gl_Position=projectionMatrix*mv;
     }`,
@@ -143,20 +143,22 @@ export function electrons(data, U) {
       U,
       params +
         `
- attribute vec4 info;
+ attribute vec4 info; uniform float hold;
  void main(){
   float t=info.y,b=info.z,f=info.x;
   vec3 p=position;
   float d=distance(hit,p);
+  float zeta=hold*exp(-d*.43);
+  p+=zeta*(hit-p)+vec3(cos(b*17.+time*4.),sin(b*17.+time*4.),sin(b*17.))*zeta*.74;
   float w=pulse*exp(-2.*d)+pulse*2.*exp(-3.*abs(d-7.*(1.-pulse)));
   p+=vec3(sin(b*613.),cos(b*430.),sin(b*289.))*w*.37;
   p+=normalize(p-hit+.0001)*w*.7;
   vec4 mv=modelViewMatrix*vec4(p,1.);
   float light=pow(max(0.,1.+(mv.z+23.)*.27),2.);
   float ray=pow(max(0.,cos(f*9.-time*2.6+position.y*.88)),12.);
-  vColor=mix(vec3(.0003,.147,.115),vec3(.028,1.28,1.38),smoothstep(.71,1.04,f));
-  vColor*=info.w*(.03+.92*t*t)*(.22+1.2*b*b)*(.06+.94*light)*(.8+.7*ray);
-  vColor+=vec3(.08,.59,.65)*pow(b,33.)*f*f+vec3(1.,.5,.05)*w;
+  vColor=mix(vec3(.064,.069,.083),vec3(.99,1.03,1.13),smoothstep(.71,1.04,f));
+  vColor*=info.w*(.018+.78*t*t)*(.22+1.2*b*b)*(.06+.94*light)*(.8+.7*ray);
+  vColor+=vec3(.42,.48,.5)*pow(b,33.)*f*f+vec3(1.,.006,.002)*(w+2.*zeta);
   gl_PointSize=max(1.26,px*(.008+.021*b*b+.005*t)/-mv.z);
   gl_Position=projectionMatrix*mv;
  }`,

@@ -92,7 +92,8 @@ function sequence(seed) {
 }
 
 const wind = /* glsl */ `
-  uniform float uTime, uPulse, uAge;
+  uniform float uTime, uPulse, uAge,arrival;
+  float lampPower(vec3 p){return .018+.982*smoothstep(0.,.13,arrival-clamp(p.y/8.5,0.,.86));}
   vec3 bend(vec3 p){
     float a = dot(p,vec3(.58,1.4,.32));
     float r = length(p.xz);
@@ -123,7 +124,7 @@ const leavesVS =
     float back = abs(dot(normalize(vec3(.55,.52,-.82)),n));
     float ao = detail.y * (.41+.49*key+.26*back);
     vUV = (uv + vec2(mod(detail.x,4.),floor(detail.x*.25))) * .25;
-    vData = vec3(ao,detail.z,detail.w+.85*echo(p));
+    vData = vec3(ao,detail.z,(detail.w+.85*echo(p))*lampPower(p));
     vDelta = p-lamp;
     gl_Position = projectionMatrix*modelViewMatrix*vec4(w,1.);
   }
@@ -177,7 +178,7 @@ const solidFS = /* glsl */ `
   varying vec3 vNormalW, vEye, vFinish, vObject;
   varying vec2 vUV;
   varying float vEcho;
-  uniform float uTime;
+  uniform float uTime,arrival;
   const vec3 gold = vec3(1.,.55,.127);
   float lineAA(float x, float r){
     float w=max(fwidth(x)*.52,.001);
@@ -196,7 +197,7 @@ const solidFS = /* glsl */ `
     }
     if(kind>3.5){
       float flicker = 1.1+.37*sin(seed*62.+uTime*2.14)+.24*sin(seed*16.-uTime*3.2);
-      gl_FragColor=vec4((gold+vec3(.21,.25,.26)*face)*(3.1*flicker+vEcho*5.),1.);
+      gl_FragColor=vec4((gold+vec3(.21,.25,.26)*face)*((3.1*flicker+vEcho*5.)*(.006+.994*smoothstep(0.,.13,arrival-clamp(vObject.y/8.5,0.,.86)))),1.);
       return;
     }
     // Dark evergreen horizon, bright strips of sky, and nearby fairy lights.
@@ -250,7 +251,7 @@ const pointsVS =
     #else
       float flicker=sin(params.x*32.+uTime*1.82);
       size=.24+.19*params.y+.08*flicker;
-      vGlow=.78+.34*flicker+echo(position)*1.8;
+      vGlow=(.78+.34*flicker+echo(position)*1.8)*lampPower(position);
     #endif
     vec4 mv=modelViewMatrix*vec4(p,1.);
     mv.z+=.043;
@@ -341,11 +342,12 @@ function lightingGrid() {
   return { add, closest }
 }
 
-export function makeFir() {
+export function makeFir(U) {
   const group = new T.Group()
   const random = sequence(25122026)
   const vary = (min, max) => min + (max - min) * random()
   const uniforms = {
+    arrival: U.arrival,
     uAtlas: { value: needleAtlas() },
     uAge: { value: 100 },
     uTime: { value: 0 },
