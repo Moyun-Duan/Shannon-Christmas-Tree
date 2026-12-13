@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#020811" />
+    <title>香农之树 · Shannon Tree</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <canvas id="view" aria-label="香农之树，拖动旋转，滚轮缩放，轻点激发信号"></canvas>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 48 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M24 2 10 18h7L6 30h8L2 43h20v10h4V43h20L34 30h8L31 18h7Z" />
+          <path d="M24 43V22m0 16-8-8m8 4 6-6" />
+          <circle cx="24" cy="20" r="2" />
+          <circle cx="15" cy="29" r="2" />
+          <circle cx="31" cy="27" r="2" />
+        </svg>
+        <b>香农班</b><span>信息与电子工程学院</span>
+      </div>
+      <div id="tools"></div>
+    </header>
+    <section id="intro">
+      <h1>香农之树</h1>
+      <div id="english">SHANNON TREE</div>
+      <div id="line">
+        <svg viewBox="0 0 32 32">
+          <path d="M0 16Q15 15 16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16" fill="currentColor" />
+        </svg>
+      </div>
+      <div id="motto">愿每一个信号，都有回响。</div>
+    </section>
+    <nav aria-label="选择圣诞树形态"></nav>
+    <div id="help">
+      <svg viewBox="0 0 24 32">
+        <rect x="2" y="1" width="20" height="30" rx="10" />
+        <path d="M12 1v10" />
+        <rect x="11" y="7" width="2" height="5" rx="1" /></svg
+      ><span>拖动旋转 · 滚轮缩放</span>
+    </div>
+    <aside id="panel" aria-label="显示设置" hidden>
+      <div class="top"><strong>显示设置</strong><button id="close" aria-label="关闭">×</button></div>
+      <label>自动旋转<input id="spin" type="checkbox" /></label>
+      <label>五幕巡演<input id="tour" type="checkbox" /></label>
+      <label>光晕强度<input id="strength" type="range" min="0" max="2.4" step=".05" /></label>
+      <label>流动速度<input id="pace" type="range" min=".25" max="2" step=".05" /></label>
+      <label
+        >渲染画质<select id="quality">
+          <option value="0">自适应</option>
+          <option value=".8">流畅</option>
+          <option value="1.35">精细</option>
+          <option value="2">超清</option>
+        </select></label
+      >
+      <div id="performance"></div>
+      <form id="sender">
+        <label for="greeting">发送祝福 · UTF-8 光信号</label>
+        <div class="row">
+          <input id="greeting" maxlength="32" value="香农班，圣诞快乐！" required /><button>点亮</button>
+        </div>
+      </form>
+      <div class="row"><button id="reset">视角复位</button><button id="hide">纯净画面</button></div>
+      <p>轻点树冠发出信号，双击复位。<br />按 1–5 切换形态，H 隐藏界面。</p>
+    </aside>
+    <div id="receiver" hidden>
+      <small></small>
+      <div></div>
+    </div>
+    <output aria-live="polite"></output>
+    <script>
+      /*SCRIPT*/
+    </script>
+  </body>
+</html>
