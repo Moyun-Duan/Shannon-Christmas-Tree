@@ -1,6 +1,6 @@
 # SIGNAL NOËL · 香农之树
 
-[在线体验](https://moyun-duan.github.io/Shannon-Christmas-Tree/) · [下载完整项目](https://github.com/Moyun-Duan/Shannon-Christmas-Tree/archive/refs/heads/main.zip)
+[新版在线体验](https://moyun-duan.github.io/Shannon-Christmas-Tree/) · [旧版对照](https://moyun-duan.github.io/Shannon-Christmas-Tree/classic/) · [下载完整项目](https://github.com/Moyun-Duan/Shannon-Christmas-Tree/archive/refs/heads/main.zip)
 
 雪下了一夜。山那边还亮着灯吗？
 
